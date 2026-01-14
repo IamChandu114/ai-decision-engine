@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Decision Engine</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        pre {
+            background: #eee;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>AI Decision Engine</h2>
+
+    <input id="income" placeholder="Income" type="number">
+    <input id="credit" placeholder="Credit Score" type="number">
+    <input id="loan" placeholder="Loan Amount" type="number">
+
+    <button onclick="submitData()">Make Decision</button>
+
+    <h3>Result</h3>
+    <pre id="output"></pre>
+</div>
+
+<script>
+function submitData() {
+    fetch("/decision", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            income: Number(document.getElementById("income").value),
+            credit_score: Number(document.getElementById("credit").value),
+            loan_amount: Number(document.getElementById("loan").value)
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("output").textContent =
+            JSON.stringify(data, null, 2);
+    });
+}
+</script>
+
+</body>
+</html>
